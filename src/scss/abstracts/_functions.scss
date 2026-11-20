@@ -1,0 +1,26 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+
+// rem(16px) -> 1rem
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// space(16) -> 16px (from the spacing scale)
+@function space($key) {
+  @if not map.has-key($spacing, $key) {
+    @error 'Unknown spacing step: #{$key}. Use one of #{map.keys($spacing)}';
+  }
+  @return map.get($spacing, $key);
+}
+
+// mix-color($color-accent, 85%) -> color-mix(in srgb, #a21caf 85%, black)
+@function mix-color($color, $percent: 85%, $with: black) {
+  @return color-mix(in srgb, $color $percent, $with);
+}
+
+// Transparent tint of a color, e.g. for disabled states
+@function tint($color, $percent: 40%) {
+  @return color-mix(in srgb, $color $percent, transparent);
+}

@@ -1,0 +1,46 @@
+// Design tokens from Lab 1 (Launchpad v1.0)
+
+// Colors
+$color-surface: #ffffff;
+$color-surface-alt: #f5f6f8;
+$color-text: #17212f;
+$color-text-muted: #647084;
+$color-accent: #a21caf;
+$color-error: #b42318;
+$color-border: #d5d9e0;
+
+// Typography
+$font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+// Spacing scale (4 / 8 / 12 / 16 / 24 / 40)
+$spacing: (
+  4: 4px,
+  8: 8px,
+  12: 12px,
+  16: 16px,
+  24: 24px,
+  40: 40px,
+);
+
+// Shape
+$radius-control: 8px;
+$radius-card: 12px;
+$control-height: 48px; // min touch target is 44px
+$touch-min: 44px;
+
+// Layout
+$container-width: 1200px;
+$gutter-mobile: 16px;
+$gutter-desktop: 24px;
+$columns-mobile: 4;
+$columns-desktop: 12;
+
+// Breakpoints (mobile-first): 360-390 base, 768 tablet, 1280 desktop
+$breakpoints: (
+  tablet: 768px,
+  desktop: 1280px,
+);
+
+// Animation
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;

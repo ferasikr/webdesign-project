@@ -1,0 +1,149 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+@use 'functions' as *;
+
+// ---------- Breakpoints (mobile-first) ----------
+@mixin up($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint: #{$name}';
+  }
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}
+
+// ---------- Flex / grid ----------
+@mixin flex($direction: row, $justify: flex-start, $align: stretch, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin grid-cols($count, $gap: space(16)) {
+  display: grid;
+  grid-template-columns: repeat($count, minmax(0, 1fr));
+  gap: $gap;
+}
+
+// ---------- Container ----------
+@mixin container {
+  width: 100%;
+  max-width: $container-width + $gutter-desktop * 2;
+  margin-inline: auto;
+  padding-inline: $gutter-mobile;
+
+  @include up(desktop) {
+    padding-inline: $gutter-desktop;
+  }
+}
+
+// ---------- Typography (Desktop / Mobile) ----------
+@mixin h1 {
+  font-size: rem(32px);
+  font-weight: 700;
+  line-height: 1.15;
+
+  @include up(desktop) {
+    font-size: rem(48px);
+  }
+}
+
+@mixin h2 {
+  font-size: rem(24px);
+  font-weight: 600;
+  line-height: 1.15;
+
+  @include up(desktop) {
+    font-size: rem(28px);
+  }
+}
+
+@mixin h3 {
+  font-size: rem(20px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+@mixin body {
+  font-size: rem(16px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@mixin caption {
+  font-size: rem(13px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+// ---------- Accessibility ----------
+@mixin focus-ring($color: $color-accent) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 2px;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ---------- Shared component patterns (no duplication) ----------
+@mixin card($padding: space(24)) {
+  padding: $padding;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-card;
+}
+
+@mixin control {
+  width: 100%;
+  min-height: $control-height;
+  padding: 0 space(16);
+  font: inherit;
+  color: $color-text;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-control;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: $color-accent;
+    box-shadow: 0 0 0 1px $color-accent; // 2px accent border
+  }
+
+  &:user-invalid {
+    border-color: $color-error;
+    box-shadow: 0 0 0 1px $color-error;
+  }
+}
+
+// ---------- Grid system (bonus): container / row / col with gutters ----------
+@mixin row($gutter: $gutter-mobile) {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline: math.div($gutter, -2);
+}
+
+@mixin col($span, $total: $columns-desktop, $gutter: $gutter-mobile) {
+  flex: 0 0 math.percentage(math.div($span, $total));
+  max-width: math.percentage(math.div($span, $total));
+  padding-inline: math.div($gutter, 2);
+}

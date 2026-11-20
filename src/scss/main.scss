@@ -1,0 +1,31 @@
+// Entry point: only imports, no styles here.
+
+// 1. Abstracts (no CSS output)
+@use 'abstracts';
+
+// 2. Vendors
+// (empty for now)
+
+// 3. Themes
+@use 'themes/default';
+
+// 4. Base
+@use 'base/reset';
+@use 'base/typography';
+
+// 5. Layout
+@use 'layout/main';
+@use 'layout/header';
+@use 'layout/footer';
+
+// 6. Components
+@use 'components/button';
+@use 'components/search';
+@use 'components/job-card';
+@use 'components/form';
+
+// 7. Pages
+@use 'pages/home';
+@use 'pages/jobs';
+@use 'pages/job-details';
+@use 'pages/apply';
