@@ -1,7 +1,25 @@
-import "../styles/main.scss";
+
 import { Store } from "./core/store.js";
 import { api } from "./api/http.js";
 import { endpoints } from "./api/endpoints.js";
+
+const toggle = document.querySelector('.header__toggle');
+const nav = document.getElementById('main-nav');
+
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('header__nav--open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+// Save / unsave a job: toggles the filled bookmark
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.job-card__save');
+  if (!button) return;
+  const isSaved = button.getAttribute('aria-pressed') === 'true';
+  button.setAttribute('aria-pressed', String(!isSaved));
+});
 
 const store = new Store({ items: [], loading: false, error: null });
 
@@ -17,6 +35,7 @@ async function loadItems() {
 
 function render() {
   const root = document.getElementById("app");
+  if (!root) return;
   const { items, loading, error } = store.get();
   root.innerHTML = "";
   const section = document.createElement("section");

@@ -1,14 +1,59 @@
 @use '../abstracts' as *;
 
 .filters-panel {
-  @include card(space(16));
+  // Hidden checkbox that stores "filters open / closed"
+  &__checkbox {
+    @include visually-hidden;
+  }
+
+  // Mobile: collapsed bar with the "Filters" button and the active filter
+  &__bar {
+    @include flex(row, space-between, center, space(12));
+
+    @include up(desktop) {
+      display: none;
+    }
+  }
+
+  &__open {
+    cursor: pointer;
+
+    svg {
+      color: var(--color-accent);
+    }
+  }
+
+  // Keyboard focus (Tab + Space) on the hidden checkbox
+  &__checkbox:focus-visible ~ &__bar &__open {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  &__active {
+    @include tag-chip;
+    color: var(--color-accent);
+  }
 }
 
 .filters {
+  @include card(space(16));
   @include flex(column, flex-start, stretch, space(16));
+  margin-top: space(16);
+  display: none; // mobile: closed by default
+
+  // Checkbox is ticked -> show the filters
+  .filters-panel__checkbox:checked ~ & {
+    display: flex;
+  }
+
+  // Desktop: always visible as a sidebar
+  @include up(desktop) {
+    display: flex;
+    margin-top: 0;
+  }
 
   &__header {
-    @include flex(row, space-between, center);
+    @include flex(row, flex-start, center, space(8));
   }
 
   &__title {
@@ -16,12 +61,26 @@
   }
 
   &__reset {
+    margin-left: auto;
     color: var(--color-accent);
     font-weight: 600;
     background: none;
     border: 0;
     cursor: pointer;
     @include focus-ring;
+  }
+
+  // Close (X) button: only on mobile
+  &__close {
+    @include flex(row, center, center);
+    width: $touch-min;
+    height: $touch-min;
+    color: var(--color-text);
+    cursor: pointer;
+
+    @include up(desktop) {
+      display: none;
+    }
   }
 
   &__group {

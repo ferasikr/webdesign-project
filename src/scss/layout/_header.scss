@@ -1,12 +1,35 @@
 @use '../abstracts' as *;
 
 .header {
-  @include container;
-  @include flex(row, space-between, center, space(12) space(16));
-  flex-wrap: wrap;
+  position: relative; // the mobile menu is positioned against the header
+  z-index: 30;  
+  @include flex(row, space-between, center, space(12));
+  width: 100%;
   min-height: 72px;
   padding-block: space(12);
+  // full-width line, content aligned to the 1200px container
+  padding-inline: max($gutter-mobile, calc((100% - #{$container-width}) / 2));
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
+
+  // Desktop: logo | centered menu | actions
+  @include up(tablet) {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  // Mobile: while the menu is open, dim the whole screen and block clicks
+  &:has(.header__nav--open)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1; // under the logo, the X button and the menu card
+    background: tint($color-text, 25%); // change 25% for stronger/lighter dimming
+
+    @include up(tablet) {
+      display: none;
+    }
+  }
 
   &__logo {
     @include flex(row, flex-start, center, space(8));
@@ -18,20 +41,115 @@
     color: var(--color-text);
   }
 
+  // Hamburger: mobile only. When the menu is open it turns into an X
+  &__toggle {
+    @include flex(row, center, center);
+    width: $touch-min;
+    height: $touch-min;
+    color: var(--color-text);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    @include focus-ring;
+
+    @include up(tablet) {
+      display: none;
+    }
+
+    line {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform $transition-base, opacity $transition-fast;
+    }
+
+    &[aria-expanded='true'] {
+      line:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      line:nth-child(2) { opacity: 0; }
+      line:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+    }
+  }
+
+  // Mobile: white card under the header, page behind it is dimmed
   &__nav {
-    @include flex(row, space-between, center, space(24));
-    flex: 1;
-    flex-wrap: wrap;
+    @include flex(column, flex-start, stretch, space(16));
+    position: absolute;
+    top: calc(100% + #{space(8)});
+    right: space(12);
+    left: space(12);
+    z-index: 20;
+    padding: space(24);
+    background: var(--color-surface);
+    border-radius: $radius-card + 4px;
+    // hidden state: not visible and not focusable with Tab
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity $transition-base,
+      transform $transition-base,
+      visibility 0s linear $transition-base;
+
+    @include up(tablet) {
+      display: contents; // lists become direct grid items of the header
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  // JS adds this class when the burger is pressed
+  &__nav--open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity $transition-base,
+      transform $transition-base,
+      visibility 0s;
   }
 
   &__list,
   &__actions {
-    @include flex(row, flex-start, center, space(24));
+    @include flex(column, flex-start, stretch, space(16));
+
+    @include up(tablet) {
+      flex-direction: row;
+      align-items: center;
+      gap: space(24);
+    }
+  }
+
+  &__list {
+    @include up(tablet) {
+      justify-self: center;
+    }
+  }
+
+  &__actions {
+    @include up(tablet) {
+      justify-self: end;
+    }
+
+    // Mobile: divider above "Post a job", button is outlined in purple
+    li:last-child {
+      padding-top: space(16);
+      border-top: 1px solid var(--color-border);
+
+      @include up(tablet) {
+        padding-top: 0;
+        border-top: 0;
+      }
+    }
+
   }
 
   &__link {
-    color: var(--color-text-muted);
+    color: var(--color-text);
     @include focus-ring;
+
+    @include up(tablet) {
+      color: var(--color-text-muted);
+    }
 
     &[aria-current='page'] {
       color: var(--color-accent);
@@ -39,8 +157,11 @@
     }
   }
 
+  // "Sign in": dark in the mobile card, purple on desktop
   &__actions &__link {
-    color: var(--color-accent);
-    font-weight: 600;
+    @include up(tablet) {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
   }
 }

@@ -1,21 +1,26 @@
 @use '../abstracts' as *;
 
 .footer {
-  @include container;
-  @include flex(column, flex-start, flex-start, space(16));
+  @include flex(column, flex-start, center, space(16));
+  width: 100%;
   padding-block: space(24);
-  background: var(--color-surface-alt);
+  // full-width grey background, content aligned to the 1200px container
+  padding-inline: max($gutter-mobile, calc((100% - #{$container-width}) / 2));
+  text-align: center;
   color: var(--color-text-muted);
+  background: var(--color-surface-alt);
   @include caption;
 
   @include up(tablet) {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    text-align: start;
   }
 
   &__list {
-    @include flex(row, flex-start, center, space(24));
+    @include flex(row, center, center, space(24));
+    flex-wrap: wrap; // links wrap onto a new line on very narrow screens
   }
 
   &__link {

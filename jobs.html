@@ -2,7 +2,9 @@
 
 <html lang="en">
 <head>
+  <script type="module" src="/src/js/main.js"></script>
   <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/src/scss/main.scss" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Find jobs | Launchpad</title>
 </head>
@@ -22,10 +24,24 @@
     <div class="jobs-layout">
 
         <aside class="filters-panel" aria-label="Job filters" data-i18n-aria-label="jobs.filtersLabel">
+            <input class="filters-panel__checkbox" type="checkbox" id="filters-toggle">
+
+            <div class="filters-panel__bar">
+                <label class="button button--secondary filters-panel__open" for="filters-toggle">
+                    <span data-i18n="jobs.filters">Filters</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+                </label>
+                <span class="filters-panel__active" data-i18n="tags.fullTime">Full-time</span>
+            </div>
+
             <form class="filters" action="jobs.html" method="get">
             <div class="filters__header">
                 <h2 class="filters__title" data-i18n="jobs.filters">Filters</h2>
                 <button class="filters__reset" type="reset" data-i18n="jobs.reset">Reset</button>
+                <label class="filters__close" for="filters-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    <span class="u-visually-hidden">Close filters</span>
+                </label>
             </div>
 
             <fieldset class="filters__group">

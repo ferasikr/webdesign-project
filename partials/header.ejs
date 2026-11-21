@@ -7,7 +7,11 @@
       <span class="header__name">launchpad</span>
     </a>
 
-    <nav class="header__nav" aria-label="Main" data-i18n-aria-label="header.navLabel">
+    <button class="header__toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <nav class="header__nav" id="main-nav" aria-label="Main" data-i18n-aria-label="header.navLabel">
       <ul class="header__list">
         <li><a class="header__link" href="index.html" data-i18n="header.home"<% if (locals.page === 'home') { %> aria-current="page"<% } %>>Home</a></li>
         <li><a class="header__link" href="jobs.html" data-i18n="header.findJobs"<% if (locals.page === 'jobs') { %> aria-current="page"<% } %>>Find jobs</a></li>

@@ -29,6 +29,7 @@
   }
 
   &__stats {
+    order: 1;
     padding: space(24);
     background: var(--color-surface-alt);
     border-radius: $radius-card;

@@ -12,6 +12,8 @@
 // 4. Base
 @use 'base/reset';
 @use 'base/typography';
+@use 'base/animations';
+@use 'base/utilities';
 
 // 5. Layout
 @use 'layout/main';
@@ -22,6 +24,13 @@
 @use 'components/button';
 @use 'components/search';
 @use 'components/job-card';
+@use 'components/hero';
+@use 'components/featured';
+@use 'components/focus';
+@use 'components/filters';
+@use 'components/pagination';
+@use 'components/job-overview';
+@use 'components/apply-summary';
 @use 'components/form';
 
 // 7. Pages
@@ -29,3 +38,6 @@
 @use 'pages/jobs';
 @use 'pages/job-details';
 @use 'pages/apply';
+
+// Print goes last so it can override everything
+@use 'base/print';
