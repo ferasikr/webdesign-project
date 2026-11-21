@@ -1,0 +1,6 @@
+@use '../abstracts' as *;
+
+.main {
+  @include container;
+  padding-block: space(24) space(40);
+}

@@ -1,0 +1,69 @@
+@use '../abstracts' as *;
+
+.hero {
+  @include grid-cols(1, space(24));
+  padding-block: space(24);
+
+  @include up(desktop) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: space(40);
+  }
+
+  &__eyebrow {
+    justify-self: start;
+    padding: space(4) space(8);
+    color: var(--color-accent);
+    background: var(--color-surface-alt);
+    border-radius: 6px;
+    text-transform: uppercase;
+    @include caption;
+  }
+
+  &__title {
+    @include h1;
+  }
+
+  &__text {
+    color: var(--color-text-muted);
+    max-width: 60ch;
+  }
+
+  &__stats {
+    padding: space(24);
+    background: var(--color-surface-alt);
+    border-radius: $radius-card;
+
+    @include up(desktop) {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+  }
+
+  &__stats-title,
+  &__stat-label,
+  &__stats-note {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__stats-title {
+    text-transform: uppercase;
+  }
+
+  &__stats-list {
+    @include grid-cols(3, space(16));
+    margin-block: space(16);
+  }
+
+  &__stat-value {
+    @include h2;
+    margin: 0;
+  }
+
+  // the search form partial sits directly inside the hero
+  > .search {
+    @include up(desktop) {
+      grid-column: 1 / -1;
+    }
+  }
+}

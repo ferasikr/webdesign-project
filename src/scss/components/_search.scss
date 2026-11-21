@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+.search {
+  @include flex(column, flex-start, stretch, space(12));
+  padding: space(16);
+  background: var(--color-surface-alt);
+  border-radius: $radius-card;
+
+  @include up(tablet) {
+    flex-direction: row;
+  }
+
+  &__input {
+    @include control;
+  }
+
+  &__submit {
+    flex: none;
+  }
+}

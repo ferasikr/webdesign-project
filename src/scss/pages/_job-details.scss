@@ -1,0 +1,106 @@
+@use '../abstracts' as *;
+
+.path {
+  margin-bottom: space(24);
+
+  &__list {
+    @include flex(row, flex-start, center, space(8));
+  }
+
+  &__link {
+    @include flex(row, flex-start, center, space(8));
+    color: var(--color-text-muted);
+    @include caption;
+    @include focus-ring;
+  }
+}
+
+.job {
+  &__header {
+    @include flex(column, flex-start, stretch, space(16));
+    margin-bottom: space(24);
+  }
+
+  &__top {
+    @include flex(column, flex-start, flex-start, space(12));
+
+    @include up(tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  &__company {
+    @include flex(row, flex-start, center, space(12));
+  }
+
+  &__logo {
+    @include logo-box;
+  }
+
+  &__company-name {
+    font-weight: 600;
+  }
+
+  &__company-tagline,
+  &__posted {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__title {
+    @include h1;
+  }
+
+  &__summary {
+    @include flex(row, flex-start, center, space(12));
+    flex-wrap: wrap;
+  }
+
+  &__location,
+  &__salary {
+    font-weight: 500;
+  }
+
+  &__tags {
+    @include flex(row, flex-start, center, space(8));
+    flex-wrap: wrap;
+  }
+
+  &__tag {
+    @include tag-chip;
+  }
+
+  &__body {
+    @include grid-cols(1, space(24));
+
+    @include up(desktop) {
+      grid-template-columns: minmax(0, 1fr) 346px;
+      column-gap: space(40);
+      align-items: start;
+    }
+  }
+
+  &__content {
+    @include flex(column, flex-start, stretch, space(24));
+  }
+
+  &__section-title {
+    @include h3;
+    margin-bottom: space(8);
+  }
+
+  &__list {
+    padding-left: space(16);
+    list-style: disc;
+
+    li + li {
+      margin-top: space(8);
+    }
+
+    li::marker {
+      color: var(--color-text-muted);
+    }
+  }
+}

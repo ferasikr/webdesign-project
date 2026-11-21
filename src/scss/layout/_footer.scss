@@ -1,0 +1,24 @@
+@use '../abstracts' as *;
+
+.footer {
+  @include container;
+  @include flex(column, flex-start, flex-start, space(16));
+  padding-block: space(24);
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  @include caption;
+
+  @include up(tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__list {
+    @include flex(row, flex-start, center, space(24));
+  }
+
+  &__link {
+    @include focus-ring;
+  }
+}

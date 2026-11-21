@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+.jobs-intro {
+  @include grid-cols(1, space(12));
+  padding-block: space(16) space(24);
+
+  &__title {
+    @include h1;
+  }
+
+  &__text {
+    color: var(--color-text-muted);
+  }
+}
+
+.jobs-layout {
+  @include grid-cols(1, space(24));
+
+  @include up(desktop) {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.results {
+  &__header {
+    @include flex(row, space-between, center, space(16));
+    margin-bottom: space(16);
+  }
+
+  &__title {
+    @include h3;
+  }
+
+  &__list {
+    @include flex(column, flex-start, stretch, space(16));
+  }
+}

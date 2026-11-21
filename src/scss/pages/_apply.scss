@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+.back-link {
+  @include flex(row, flex-start, center, space(8));
+  margin-bottom: space(24);
+  color: var(--color-text-muted);
+  @include caption;
+  @include focus-ring;
+}
+
+.apply-intro {
+  @include grid-cols(1, space(8));
+  margin-bottom: space(24);
+
+  &__title {
+    @include h1;
+  }
+
+  &__text {
+    color: var(--color-text-muted);
+  }
+}
+
+.apply-layout {
+  @include grid-cols(1, space(24));
+
+  @include up(desktop) {
+    grid-template-columns: minmax(0, 1fr) 346px;
+    column-gap: space(24);
+    align-items: start;
+  }
+}

@@ -1,0 +1,13 @@
+@use '../abstracts' as *;
+
+// Theme as CSS custom properties: swapping a theme = overriding these
+:root {
+  --color-surface: #{$color-surface};
+  --color-surface-alt: #{$color-surface-alt};
+  --color-text: #{$color-text};
+  --color-text-muted: #{$color-text-muted};
+  --color-accent: #{$color-accent};
+  --color-accent-hover: #{mix-color($color-accent, 80%)};
+  --color-error: #{$color-error};
+  --color-border: #{$color-border};
+}

@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+.focus {
+  padding-block: space(24);
+
+  &__title {
+    @include h2;
+    margin-bottom: space(16);
+  }
+
+  &__list {
+    @include grid-cols(1, space(12));
+
+    @include up(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include up(desktop) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: space(24);
+    }
+  }
+
+  &__link {
+    @include card(space(16));
+    @include flex(row, flex-start, center, space(12));
+    min-height: $touch-min;
+    @include focus-ring;
+  }
+
+  &__icon {
+    flex: none;
+    color: var(--color-accent);
+  }
+
+  &__text {
+    @include flex(column);
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__count {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+}

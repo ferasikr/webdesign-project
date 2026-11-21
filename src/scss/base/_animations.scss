@@ -1,0 +1,32 @@
+@use '../abstracts' as *;
+
+// Three animations: appear, fade, slide
+@keyframes appear {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-appear { @include animate(appear); }
+.anim-fade   { @include animate(fade); }
+.anim-slide  { @include animate(slide); }
+
+// Respect users who turn animations off
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+.featured {
+  padding-block: space(24);
+
+  &__header {
+    @include flex(row, space-between, baseline, space(16));
+    margin-bottom: space(16);
+  }
+
+  &__title {
+    @include h2;
+  }
+
+  &__link {
+    color: var(--color-accent);
+    font-weight: 600;
+    @include focus-ring;
+  }
+
+  &__list {
+    @include grid-cols(1, space(16));
+
+    @include up(desktop) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: space(24);
+    }
+  }
+}

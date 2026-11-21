@@ -1,0 +1,30 @@
+@media print {
+  .header,
+  .footer,
+  .search,
+  .filters-panel,
+  .sort,
+  .pagination,
+  .skip-link,
+  .button,
+  .job-card__save {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+  }
+
+  .job-card,
+  .job__section,
+  .job-overview {
+    break-inside: avoid;
+    border-color: #999;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+  }
+}

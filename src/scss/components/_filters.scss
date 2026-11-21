@@ -1,0 +1,69 @@
+@use '../abstracts' as *;
+
+.filters-panel {
+  @include card(space(16));
+}
+
+.filters {
+  @include flex(column, flex-start, stretch, space(16));
+
+  &__header {
+    @include flex(row, space-between, center);
+  }
+
+  &__title {
+    @include h3;
+  }
+
+  &__reset {
+    color: var(--color-accent);
+    font-weight: 600;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    @include focus-ring;
+  }
+
+  &__group {
+    @include flex(column, flex-start, stretch, space(8));
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    margin-bottom: space(4);
+    font-weight: 600;
+  }
+
+  &__option {
+    @include flex(row, flex-start, center, space(12));
+    min-height: $touch-min;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    input {
+      width: 20px;
+      height: 20px;
+      accent-color: $color-accent;
+    }
+  }
+
+  &__select {
+    @include control;
+  }
+}
+
+.sort {
+  @include flex(row, flex-start, center, space(8));
+
+  &__label {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__select {
+    @include control;
+    width: auto;
+  }
+}

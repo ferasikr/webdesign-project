@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+.job-overview {
+  padding: space(24);
+  background: var(--color-surface-alt);
+  border-radius: $radius-card;
+
+  &__title {
+    @include h3;
+    margin-bottom: space(16);
+  }
+
+  &__list {
+    @include flex(column, flex-start, stretch, space(12));
+    margin-bottom: space(24);
+  }
+
+  &__label {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__value {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  &__apply,
+  &__save {
+    width: 100%;
+  }
+
+  &__save {
+    margin-top: space(12);
+  }
+
+  &__note {
+    margin-top: space(16);
+    color: var(--color-text-muted);
+    @include caption;
+  }
+}

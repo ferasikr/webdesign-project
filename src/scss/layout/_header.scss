@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+.header {
+  @include container;
+  @include flex(row, space-between, center, space(12) space(16));
+  flex-wrap: wrap;
+  min-height: 72px;
+  padding-block: space(12);
+  border-bottom: 1px solid var(--color-border);
+
+  &__logo {
+    @include flex(row, flex-start, center, space(8));
+    color: var(--color-accent);
+  }
+
+  &__name {
+    @include h3;
+    color: var(--color-text);
+  }
+
+  &__nav {
+    @include flex(row, space-between, center, space(24));
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  &__list,
+  &__actions {
+    @include flex(row, flex-start, center, space(24));
+  }
+
+  &__link {
+    color: var(--color-text-muted);
+    @include focus-ring;
+
+    &[aria-current='page'] {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+  }
+
+  &__actions &__link {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+}

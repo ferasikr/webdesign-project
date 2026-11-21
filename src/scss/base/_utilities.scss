@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+// Spacing utilities generated from the scale: .u-mt-16, .u-p-24 ...
+$spacing-props: (
+  m: margin,
+  mt: margin-top,
+  mb: margin-bottom,
+  p: padding,
+  pt: padding-top,
+  pb: padding-bottom,
+);
+
+@each $abbr, $prop in $spacing-props {
+  @each $key, $value in $spacing {
+    .u-#{$abbr}-#{$key} {
+      #{$prop}: $value !important;
+    }
+  }
+}
+
+// Visibility utilities
+.u-hidden {
+  display: none !important;
+}
+
+.u-visually-hidden {
+  @include visually-hidden;
+}
+
+.u-hidden-mobile {
+  display: none !important;
+
+  @include up(tablet) {
+    display: revert !important;
+  }
+}
+
+.u-hidden-desktop {
+  @include up(tablet) {
+    display: none !important;
+  }
+}

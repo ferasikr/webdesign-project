@@ -1,0 +1,114 @@
+@use '../abstracts' as *;
+
+.apply-form {
+  @include flex(column, flex-start, stretch, space(16));
+
+  &__row {
+    @include grid-cols(1);
+
+    @include up(tablet) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__field {
+    @include flex(column, flex-start, stretch, space(8));
+  }
+
+  &__label {
+    font-weight: 500;
+  }
+
+  &__input,
+  &__textarea {
+    @include control;
+  }
+
+  &__textarea {
+    padding-block: space(12);
+    resize: vertical;
+  }
+
+  &__hint,
+  &__note {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  // File upload area
+  &__upload {
+    @include flex(column, flex-start, flex-start, space(12));
+    padding: space(16);
+    background: var(--color-surface-alt);
+    border: 1px dashed var(--color-border);
+    border-radius: $radius-card;
+
+    @include up(tablet) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  &__upload-icon {
+    flex: none;
+    color: var(--color-accent);
+  }
+
+  &__upload-text {
+    flex: 1;
+  }
+
+  &__upload-title {
+    font-weight: 500;
+  }
+
+  &__file {
+    max-width: 100%;
+    @include caption;
+
+    &::file-selector-button {
+      min-height: $touch-min;
+      margin-right: space(12);
+      padding: 0 space(16);
+      font: inherit;
+      font-weight: 600;
+      color: var(--color-text);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: $radius-control;
+      cursor: pointer;
+    }
+  }
+
+  // Consent checkbox
+  &__consent {
+    @include flex(row, flex-start, flex-start, space(12));
+  }
+
+  &__checkbox {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: space(4);
+    accent-color: $color-accent;
+  }
+
+  &__consent-label {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__link {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  &__actions {
+    @include flex(column, flex-start, stretch, space(12));
+
+    @include up(tablet) {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+}

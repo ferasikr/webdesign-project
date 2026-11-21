@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.pagination {
+  margin-top: space(24);
+
+  &__list {
+    @include flex(row, center, center, space(8));
+  }
+
+  &__link {
+    @include flex(row, center, center);
+    min-width: $touch-min;
+    min-height: $touch-min;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: $radius-control;
+    @include focus-ring;
+
+    &[aria-current='page'] {
+      color: #fff;
+      background: var(--color-accent);
+    }
+
+    &:not([aria-current='page']):hover {
+      background: var(--color-surface-alt);
+    }
+  }
+
+  &__ellipsis {
+    color: var(--color-text-muted);
+  }
+
+  &__summary {
+    margin-top: space(12);
+    text-align: center;
+    color: var(--color-text-muted);
+    @include caption;
+  }
+}

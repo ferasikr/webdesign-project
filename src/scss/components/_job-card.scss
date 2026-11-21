@@ -1,0 +1,79 @@
+@use '../abstracts' as *;
+
+.job-card {
+  @include card(space(24));
+  @include flex(column, flex-start, stretch, space(16));
+  @include animate(appear, 0.4s);
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: var(--color-accent);
+  }
+
+  &__top {
+    @include flex(row, flex-start, flex-start, space(16));
+  }
+
+  &__logo {
+    @include logo-box;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__meta,
+  &__location {
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__title {
+    @include h3;
+  }
+
+  &__link {
+    @include focus-ring;
+  }
+
+  &__description {
+    margin-top: space(8);
+    color: var(--color-text-muted);
+    @include caption;
+  }
+
+  &__save {
+    flex: none;
+    width: $touch-min;
+    height: $touch-min;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    @include focus-ring;
+  }
+
+  &__bottom {
+    @include flex(column, flex-start, flex-start, space(12));
+
+    @include up(tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  &__tags {
+    @include flex(row, flex-start, center, space(8));
+    flex-wrap: wrap;
+  }
+
+  &__tag {
+    @include tag-chip;
+  }
+
+  &__salary {
+    font-weight: 600;
+    @include caption;
+  }
+}
