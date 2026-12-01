@@ -484,11 +484,11 @@
   "t9_jobs": [
     {
       "id": 1,
-      "title": "Senior Frontend Engineer",
+      "title": "Senior Pomidor Frontend Engineer",
       "companyId": 1,
       "location": "Remote · Europe",
-      "salaryMin": 90000,
-      "salaryMax": 120000,
+      "salaryMin": 67000,
+      "salaryMax": 167000,
       "currency": "USD",
       "tags": [
         "Full-time",
@@ -498,7 +498,7 @@
       "date": "2026-10-24T11:00:00",
       "description": "Build responsive, accessible interfaces with React and TypeScript. Join a 24-person distributed team.",
       "category": "engineering",
-      "experience": "senior",
+      "experience": "senior pomidor",
       "employment": "full-time",
       "featured": true,
       "about": "Orbit helps distributed teams plan, collaborate and ship great work. Join our 24-person team to build a fast, accessible workspace used by over 2,000 startups. You’ll own frontend experiences from the first idea to production.",
@@ -513,8 +513,8 @@
         "Clear communication, product curiosity and 4 hours of CET overlap."
       ],
       "benefits": [
-        "$90k–$120k salary, equity and a home-office setup budget.",
-        "Flexible remote work, 30 days paid leave and a €1,500 learning budget."
+        "$67k–$167k salary, equity and a home-office setup budget.",
+        "Flexible remote work, 67 days paid leave and a €1,500 learning budget."
       ]
     },
     {
@@ -541,7 +541,7 @@
       "id": 3,
       "title": "Product Designer",
       "companyId": 3,
-      "location": "Remote · Worldwide",
+      "location": "Zhytomyr · Hybrid",
       "salaryMin": 70000,
       "salaryMax": 95000,
       "currency": "USD",
@@ -559,7 +559,7 @@
     },
     {
       "id": 4,
-      "title": "DevOps Engineer",
+      "title": "DevOops Engineer",
       "companyId": 4,
       "location": "London · Hybrid",
       "salaryMin": 80000,
