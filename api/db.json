@@ -484,37 +484,165 @@
   "t9_jobs": [
     {
       "id": 1,
-      "title": "Frontend Developer",
+      "title": "Senior Frontend Engineer",
       "companyId": 1,
-      "location": "Remote",
-      "salary": 3000,
+      "location": "Remote · Europe",
+      "salaryMin": 90000,
+      "salaryMax": 120000,
+      "currency": "USD",
       "tags": [
-        "react",
-        "css"
+        "Full-time",
+        "React",
+        "TypeScript"
       ],
-      "date": "2025-08-29"
+      "date": "2026-10-24T11:00:00",
+      "description": "Build responsive, accessible interfaces with React and TypeScript. Join a 24-person distributed team.",
+      "category": "engineering",
+      "experience": "senior",
+      "employment": "full-time",
+      "featured": true,
+      "about": "Orbit helps distributed teams plan, collaborate and ship great work. Join our 24-person team to build a fast, accessible workspace used by over 2,000 startups. You’ll own frontend experiences from the first idea to production.",
+      "responsibilities": [
+        "Build responsive, accessible interfaces with React and TypeScript.",
+        "Partner with design and product to ship thoughtful customer experiences.",
+        "Improve performance, maintain our UI system and review team code."
+      ],
+      "requirements": [
+        "4+ years building production web applications and strong React skills.",
+        "Confidence with TypeScript, semantic HTML, SCSS and automated testing.",
+        "Clear communication, product curiosity and 4 hours of CET overlap."
+      ],
+      "benefits": [
+        "$90k–$120k salary, equity and a home-office setup budget.",
+        "Flexible remote work, 30 days paid leave and a €1,500 learning budget."
+      ]
     },
     {
       "id": 2,
       "title": "Backend Engineer",
       "companyId": 2,
-      "location": "Hybrid",
-      "salary": 3500,
+      "location": "Berlin · Hybrid",
+      "salaryMin": 75000,
+      "salaryMax": 100000,
+      "currency": "EUR",
       "tags": [
-        "node",
-        "db"
+        "Full-time",
+        "Node.js",
+        "PostgreSQL"
       ],
-      "date": "2025-08-30"
+      "date": "2026-10-24T09:00:00",
+      "description": "Design and scale APIs and data pipelines for a fast-growing product used by thousands of teams.",
+      "category": "engineering",
+      "experience": "middle",
+      "employment": "full-time",
+      "featured": true
+    },
+    {
+      "id": 3,
+      "title": "Product Designer",
+      "companyId": 3,
+      "location": "Remote · Worldwide",
+      "salaryMin": 70000,
+      "salaryMax": 95000,
+      "currency": "USD",
+      "tags": [
+        "Full-time",
+        "Figma",
+        "SaaS"
+      ],
+      "date": "2026-10-24T07:00:00",
+      "description": "Shape the end-to-end experience of our design tools, from research to polished interfaces.",
+      "category": "design-product",
+      "experience": "middle",
+      "employment": "full-time",
+      "featured": true
+    },
+    {
+      "id": 4,
+      "title": "DevOps Engineer",
+      "companyId": 4,
+      "location": "London · Hybrid",
+      "salaryMin": 80000,
+      "salaryMax": 110000,
+      "currency": "GBP",
+      "tags": [
+        "Full-time",
+        "AWS",
+        "Kubernetes"
+      ],
+      "date": "2026-10-23T13:00:00",
+      "description": "Automate deployments and keep our cloud infrastructure fast, secure and reliable as we scale.",
+      "category": "cloud-infrastructure",
+      "experience": "senior",
+      "employment": "full-time",
+      "featured": false
+    },
+    {
+      "id": 5,
+      "title": "Data Engineer",
+      "companyId": 5,
+      "location": "Amsterdam · On-site",
+      "salaryMin": 70000,
+      "salaryMax": 95000,
+      "currency": "EUR",
+      "tags": [
+        "Full-time",
+        "Python",
+        "SQL"
+      ],
+      "date": "2026-10-23T12:00:00",
+      "description": "Build and maintain data pipelines that turn raw product events into insights for every team.",
+      "category": "data-analytics",
+      "experience": "middle",
+      "employment": "full-time",
+      "featured": false
+    },
+    {
+      "id": 6,
+      "title": "Junior Full Stack Developer",
+      "companyId": 6,
+      "location": "Remote · Worldwide",
+      "salaryMin": 40000,
+      "salaryMax": 55000,
+      "currency": "EUR",
+      "tags": [
+        "Full-time",
+        "React",
+        "Node.js"
+      ],
+      "date": "2026-10-22T13:00:00",
+      "description": "Grow your skills shipping features across React and Node.js with mentorship from a senior team.",
+      "category": "engineering",
+      "experience": "junior",
+      "employment": "full-time",
+      "featured": false
     }
   ],
   "t9_companies": [
     {
       "id": 1,
-      "name": "Startly"
+      "name": "Orbit",
+      "tagline": "The workspace for distributed teams"
     },
     {
       "id": 2,
-      "name": "TechNova"
+      "name": "Bytebase"
+    },
+    {
+      "id": 3,
+      "name": "Stackly"
+    },
+    {
+      "id": 4,
+      "name": "Cloudnest"
+    },
+    {
+      "id": 5,
+      "name": "Metric"
+    },
+    {
+      "id": 6,
+      "name": "Seedling"
     }
   ],
   "t9_applications": [

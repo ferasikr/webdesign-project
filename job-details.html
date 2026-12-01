@@ -66,18 +66,18 @@
             <div class="job__company">
                 <%- include('partials/company-logo', { company: 'Orbit', className: 'job__logo' }) %>
                 <div class="job__company-text">
-                    <p class="job__company-name">Orbit</p>
-                    <p class="job__company-tagline" data-i18n="jobDetails.tagline">The workspace for distributed teams</p>
+                    <p class="job__company-name" data-job-field="company">Orbit</p>
+                    <p class="job__company-tagline" data-job-field="companyTagline" data-i18n="jobDetails.tagline">The workspace for distributed teams</p>
                 </div>
             </div>
-            <p class="job__posted"><time datetime="2026-10-24T11:00" data-i18n="jobDetails.posted">Posted 2 hours ago</time></p>
+            <p class="job__posted"><time data-job-field="postedAt" datetime="2026-10-24T11:00" data-i18n="jobDetails.posted">Posted 2 hours ago</time></p>
         </div>
 
-        <h1 class="job__title">Senior Frontend Engineer</h1>
+        <h1 class="job__title" data-job-field="title">Senior Frontend Engineer</h1>
         <div class="job__summary">
-          <p class="job__location">Remote · Europe</p>
-          <p class="job__salary">$90k – $120k</p>
-          <ul class="job__tags">
+          <p class="job__location" data-job-field="location">Remote · Europe</p>
+          <p class="job__salary" data-job-field="salary">$90k – $120k</p>
+          <ul class="job__tags" data-job-tags>
             <li class="job__tag" data-i18n="tags.fullTime">Full-time</li>
             <li class="job__tag">React</li>
             <li class="job__tag">TypeScript</li>
@@ -90,30 +90,30 @@
         <div class="job__content">
             <section class="job__section" aria-labelledby="about-title">
                 <h2 class="job__section-title" id="about-title" data-i18n="jobDetails.aboutTitle">About the role</h2>
-                <p class="job__text" data-i18n="jobDetails.aboutText">Orbit helps distributed teams plan, collaborate and ship great work. Join our 24-person team to build a fast, accessible workspace used by over 2,000 startups. You’ll own frontend experiences from the first idea to production.</p>
+                <p class="job__text" data-job-field="about" data-i18n="jobDetails.aboutText">Orbit helps distributed teams plan, collaborate and ship great work. Join our 24-person team to build a fast, accessible workspace used by over 2,000 startups. You’ll own frontend experiences from the first idea to production.</p>
             </section>
 
-            <section class="job__section" aria-labelledby="responsibilities-title">
+            <section class="job__section" aria-labelledby="responsibilities-title" data-job-section="responsibilities">
             <h2 class="job__section-title" id="responsibilities-title" data-i18n="jobDetails.responsibilitiesTitle">Responsibilities</h2>
-                <ul class="job__list">
+                <ul class="job__list" data-job-list-field="responsibilities">
                     <li data-i18n="jobDetails.responsibility1">Build responsive, accessible interfaces with React and TypeScript.</li>
                     <li data-i18n="jobDetails.responsibility2">Partner with design and product to ship thoughtful customer experiences.</li>
                     <li data-i18n="jobDetails.responsibility3">Improve performance, maintain our UI system and review team code.</li>
                 </ul>
             </section>
 
-            <section class="job__section" aria-labelledby="requirements-title">
+            <section class="job__section" aria-labelledby="requirements-title" data-job-section="requirements">
                 <h2 class="job__section-title" id="requirements-title" data-i18n="jobDetails.requirementsTitle">Requirements</h2>
-                <ul class="job__list">
+                <ul class="job__list" data-job-list-field="requirements">
                     <li data-i18n="jobDetails.requirement1">4+ years building production web applications and strong React skills.</li>
                     <li data-i18n="jobDetails.requirement2">Confidence with TypeScript, semantic HTML, SCSS and automated testing.</li>
                     <li data-i18n="jobDetails.requirement3">Clear communication, product curiosity and 4 hours of CET overlap.</li>
                 </ul>
             </section>
 
-            <section class="job__section" aria-labelledby="benefits-title">
+            <section class="job__section" aria-labelledby="benefits-title" data-job-section="benefits">
                 <h2 class="job__section-title" id="benefits-title" data-i18n="jobDetails.benefitsTitle">Benefits</h2>
-                <ul class="job__list">
+                <ul class="job__list" data-job-list-field="benefits">
                     <li data-i18n="jobDetails.benefit1">$90k–$120k salary, equity and a home-office setup budget.</li>
                     <li data-i18n="jobDetails.benefit2">Flexible remote work, 30 days paid leave and a €1,500 learning budget.</li>
                 </ul>
@@ -129,7 +129,7 @@
                 </div>
                 <div class="job-overview__item">
                     <dt class="job-overview__label" data-i18n="jobDetails.location">Location</dt>
-                    <dd class="job-overview__value">Remote · Europe</dd>
+                    <dd class="job-overview__value" data-job-field="location">Remote · Europe</dd>
                 </div>
                 <div class="job-overview__item">
                     <dt class="job-overview__label" data-i18n="jobDetails.employment">Employment</dt>
@@ -137,17 +137,17 @@
                 </div>
                 <div class="job-overview__item">
                     <dt class="job-overview__label" data-i18n="jobDetails.experience">Experience</dt>
-                    <dd class="job-overview__value" data-i18n="jobDetails.experienceValue">Senior · 4+ years</dd>
+                    <dd class="job-overview__value" data-job-field="experience">Senior · 4+ years</dd>
                 </div>
-                <div class="job-overview__item">
+                <div class="job-overview__item" data-team-overview>
                     <dt class="job-overview__label" data-i18n="jobDetails.team">Team</dt>
                     <dd class="job-overview__value" data-i18n="jobDetails.teamValue">24 people · Seed stage</dd>
                 </div>
             </dl>
 
-            <a class="button button--primary job-overview__apply" href="apply.html" data-i18n="jobDetails.apply">Apply for this role</a>
+            <a class="button button--primary job-overview__apply" href="apply.html" data-job-apply-link data-i18n="jobDetails.apply">Apply for this role</a>
             <button class="button button--secondary job-overview__save" type="button" data-i18n="jobDetails.save">Save job</button>
-            <p class="job-overview__note" data-i18n="jobDetails.note">No account required. Your application goes directly to the Orbit team.</p>
+            <p class="job-overview__note" data-i18n="jobDetails.note">No account required. Your application goes directly to the <span data-job-field="company">Orbit</span> team.</p>
         </aside>
 
         </div>

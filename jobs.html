@@ -24,7 +24,7 @@
     <div class="jobs-layout">
 
         <aside class="filters-panel" aria-label="Job filters" data-i18n-aria-label="jobs.filtersLabel">
-            <input class="filters-panel__checkbox" type="checkbox" id="filters-toggle">
+                    <input class="filters-panel__checkbox" type="checkbox" id="filters-toggle">
 
             <div class="filters-panel__bar">
                 <label class="button button--secondary filters-panel__open" for="filters-toggle">
@@ -77,14 +77,14 @@
                 </select>
             </div>
 
-            <button class="button button--primary filters__submit" type="submit"><span data-i18n="jobs.show">Show</span> <%= jobs.length %> <span data-i18n="jobs.jobsWord">jobs</span></button>
+            <button class="button button--primary filters__submit" type="submit"><span data-i18n="jobs.show">Show</span> <span data-job-count>0</span> <span data-i18n="jobs.jobsWord">jobs</span></button>
             </form>
         </aside>
 
         <section class="results" aria-labelledby="results-title">
             <div class="results__header">
-                <h2 class="results__title" id="results-title"><%= jobs.length %> <span data-i18n="jobs.jobsForYou">jobs for you</span></h2>
-                <form class="sort" action="jobs.html" method="get">
+                <h2 class="results__title" id="results-title"><span data-job-count>0</span> <span data-i18n="jobs.jobsForYou">jobs for you</span></h2>
+                    <form class="sort" action="jobs.html" method="get">
                     <label class="sort__label" for="sort" data-i18n="jobs.sortBy">Sort by</label>
                     <select class="sort__select" id="sort" name="sort">
                     <option value="recent" selected data-i18n="jobs.mostRecent">Most recent</option>
@@ -94,9 +94,7 @@
             </div>
 
             <ul class="results__list">
-            <% jobs.forEach(job => { %>
-            <li><%- include('partials/job-card', { job, showDescription: true }) %></li>
-            <% }) %>
+                <li aria-live="polite">Loading opportunities...</li>
             </ul>
 
             <nav class="pagination" aria-label="Pagination" data-i18n-aria-label="jobs.paginationLabel">
@@ -108,8 +106,6 @@
                 </li>
                 <li><a class="pagination__link" href="jobs.html?page=1" aria-label="Page 1" aria-current="page">1</a></li>
                 <li><a class="pagination__link" href="jobs.html?page=2" aria-label="Page 2">2</a></li>
-                <li><a class="pagination__link" href="jobs.html?page=3" aria-label="Page 3">3</a></li>
-                <li class="pagination__ellipsis" aria-hidden="true">…</li>
                 <li>
                 <a class="pagination__link" href="jobs.html?page=2" aria-label="Next page" data-i18n-aria-label="jobs.nextPage">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>
@@ -117,7 +113,7 @@
                 </li>
             </ul>
             </nav>
-            <p class="pagination__summary"><span data-i18n="jobs.showing">Showing</span> 1–<%= jobs.length %> <span data-i18n="jobs.ofOpportunities">of 640 opportunities</span></p>
+            <p class="pagination__summary"><span data-i18n="jobs.showing">Showing</span> <span data-showing-range>0–0</span> <span data-i18n="jobs.ofOpportunities">of <span data-total-jobs>0</span> opportunities</span></p>
         </section>
 
     </div>

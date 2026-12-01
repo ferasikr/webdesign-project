@@ -2,7 +2,7 @@
 
 Run:
 ```bash
-json-server --watch db.json --routes routes.json --port 5174
+json-server --watch api/db.json --routes api/routes.json --port 5174
 ```
 
 Common query params:
@@ -77,6 +77,7 @@ Common query params:
 - `GET /topic9/jobs` • `GET /topic9/jobs/:id`
 - `GET /topic9/companies` • `GET/POST /topic9/applications`
 - `/topic9/jobs/:id/applications`
+- The Vite client loads jobs and companies from these endpoints when a page opens.
 - Examples:
   - `/topic9/jobs?q=frontend&tags_like=react&_sort=date&_order=desc`
 

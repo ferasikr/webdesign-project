@@ -47,9 +47,7 @@
       </div>
 
       <ul class="featured__list">
-        <% jobs.slice(0, 3).forEach(job => { %>
-        <li><%- include('partials/job-card', { job }) %></li>
-        <% }) %>
+        <li aria-live="polite">Loading opportunities...</li>
       </ul>
     </section>
 

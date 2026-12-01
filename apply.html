@@ -20,7 +20,7 @@
 
     <section class="apply-intro" aria-labelledby="apply-title">
       <h1 class="apply-intro__title" id="apply-title" data-i18n="apply.title">Make your next move.</h1>
-      <p class="apply-intro__text" data-i18n="apply.intro">Apply to Senior Frontend Engineer at Orbit. Fields marked * are required.</p>
+      <p class="apply-intro__text" data-i18n="apply.intro">Apply to <span data-job-field="title">Senior Frontend Engineer</span> at <span data-job-field="company">Orbit</span>. Fields marked * are required.</p>
     </section>
 
     <div class="apply-layout">
@@ -29,18 +29,18 @@
         <div class="apply-form__row">
           <div class="apply-form__field">
             <label class="apply-form__label" for="full-name"><span data-i18n="apply.fullName">Full name</span> <span aria-hidden="true">*</span></label>
-            <input class="apply-form__input" type="text" id="full-name" name="fullName" placeholder="Alex Morgan" data-i18n-placeholder="apply.fullNamePlaceholder" autocomplete="name" required>
+            <input class="apply-form__input" type="text" id="full-name" name="fullName" placeholder="Stepan Bandera" data-i18n-placeholder="apply.fullNamePlaceholder" autocomplete="name" required>
           </div>
           <div class="apply-form__field">
             <label class="apply-form__label" for="email"><span data-i18n="apply.email">Email address</span> <span aria-hidden="true">*</span></label>
-            <input class="apply-form__input" type="email" id="email" name="email" placeholder="alex@example.com" data-i18n-placeholder="apply.emailPlaceholder" autocomplete="email" required>
+            <input class="apply-form__input" type="email" id="email" name="email" placeholder="bandera@example.com" data-i18n-placeholder="apply.emailPlaceholder" autocomplete="email" required>
           </div>
         </div>
 
         <div class="apply-form__row">
           <div class="apply-form__field">
             <label class="apply-form__label" for="phone" data-i18n="apply.phone">Phone number</label>
-            <input class="apply-form__input" type="tel" id="phone" name="phone" placeholder="+44 7700 900000" data-i18n-placeholder="apply.phonePlaceholder" autocomplete="tel">
+            <input class="apply-form__input" type="tel" id="phone" name="phone" placeholder="+38067676767" data-i18n-placeholder="apply.phonePlaceholder" autocomplete="tel">
           </div>
           <div class="apply-form__field">
             <label class="apply-form__label" for="portfolio" data-i18n="apply.portfolio">Portfolio / LinkedIn</label>
@@ -50,7 +50,7 @@
 
         <div class="apply-form__field">
           <label class="apply-form__label" for="cover-letter" data-i18n="apply.coverLetter">Cover letter</label>
-          <textarea class="apply-form__textarea" id="cover-letter" name="coverLetter" rows="5" placeholder="Tell Orbit why you’re excited about this role and what you’d bring to the team…" data-i18n-placeholder="apply.coverLetterPlaceholder" aria-describedby="cover-letter-hint"></textarea>
+          <textarea class="apply-form__textarea" id="cover-letter" name="coverLetter" rows="5" placeholder="Tell the team why you’re excited about this role and what you’d bring…" data-i18n-placeholder="apply.coverLetterPlaceholder" aria-describedby="cover-letter-hint"></textarea>
           <p class="apply-form__hint" id="cover-letter-hint" data-i18n="apply.coverLetterHint">Optional. Keep it personal and focused.</p>
         </div>
 
@@ -69,7 +69,7 @@
         <div class="apply-form__consent">
             <input class="apply-form__checkbox" type="checkbox" id="consent" name="consent" required>
             <label class="apply-form__consent-label" for="consent">
-                <span data-i18n="apply.consentBefore">I agree to share my application with Orbit and accept Launchpad’s</span> <a class="apply-form__link" href="#" data-i18n="apply.privacyPolicy">Privacy Policy</a><span data-i18n="apply.consentAfter">.</span>
+                <span data-i18n="apply.consentBefore">I agree to share my application with <span data-job-field="company">Orbit</span> and accept Launchpad’s</span> <a class="apply-form__link" href="#" data-i18n="apply.privacyPolicy">Privacy Policy</a><span data-i18n="apply.consentAfter">.</span>
             </label>
         </div>
 
@@ -84,20 +84,20 @@
       <aside class="apply-summary" aria-label="Job summary" data-i18n-aria-label="apply.summaryLabel">
         <div class="apply-summary__company">
             <%- include('partials/company-logo', { company: 'Orbit', className: 'apply-summary__logo' }) %>
-            <p class="apply-summary__company-name">Orbit</p>
+            <p class="apply-summary__company-name" data-job-field="company">Orbit</p>
         </div>
 
-        <h2 class="apply-summary__title">Senior Frontend Engineer</h2>
-        <p class="apply-summary__location">Remote · Europe</p>
-        <p class="apply-summary__salary">$90k – $120k / year</p>
-        <ul class="apply-summary__tags">
+        <h2 class="apply-summary__title" data-job-field="title">Senior Frontend Engineer</h2>
+        <p class="apply-summary__location" data-job-field="location">Remote · Europe</p>
+        <p class="apply-summary__salary" data-job-field="salary">$90k – $120k / year</p>
+        <ul class="apply-summary__tags" data-job-tags>
             <li class="apply-summary__tag" data-i18n="tags.fullTime">Full-time</li>
             <li class="apply-summary__tag" data-i18n="tags.senior">Senior</li>
         </ul>
 
         <div class="apply-summary__next">
             <h2 class="apply-summary__next-title" data-i18n="apply.nextTitle">What happens next?</h2>
-            <p class="apply-summary__text" data-i18n="apply.nextText1">The Orbit team reviews your application. If it’s a match, they’ll email you within 5 business days for an introductory call.</p>
+            <p class="apply-summary__text" data-i18n="apply.nextText1">The <span data-job-field="company">Orbit</span> team reviews your application. If it’s a match, they’ll email you within 5 business days for an introductory call.</p>
             <p class="apply-summary__text" data-i18n="apply.nextText2">No account needed. No recruitment fees.</p>
         </div>
       </aside>
