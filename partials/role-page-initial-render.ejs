@@ -1,0 +1,154 @@
+<script>
+(() => {
+  const publicData = window.__LAUNCHPAD_PUBLIC_DATA__ || {};
+  const id = Number(new URLSearchParams(window.location.search).get("id"));
+  const job = publicData.t9_jobs?.find((item) => Number(item.id) === id);
+  const company = publicData.t9_companies?.find((item) => Number(item.id) === Number(job?.companyId));
+  const isJobDetails = Boolean(document.querySelector(".job"));
+  const isApply = Boolean(document.querySelector(".apply-layout"));
+  if (!job || !company || (!isJobDetails && !isApply)) {return;}
+
+  const currencySymbols = { USD: "$", EUR: "€", GBP: "£" };
+  const symbol = currencySymbols[job.currency] || `${job.currency} `;
+  const compact = (value) => `${symbol}${Math.round(value / 1000)}k`;
+  const salary = job.salary || `${compact(job.salaryMin)} – ${compact(job.salaryMax)}`;
+  const elapsedHours = Math.max(0, Math.floor((Date.now() - new Date(job.date).getTime()) / 3600000));
+  const posted = elapsedHours < 1 ? "Just now"
+    : elapsedHours < 24 ? `${elapsedHours}h ago`
+      : `${Math.floor(elapsedHours / 24)}d ago`;
+  const values = {
+    company: company.name,
+    companyTagline: company.tagline || "",
+    title: job.title,
+    location: job.location,
+    salary: isApply ? `${salary} / year` : salary,
+    about: job.about || job.description || "",
+    postedAt: `Posted ${posted}`,
+    experience: job.experience
+      ? `${job.experience[0].toUpperCase()}${job.experience.slice(1)}${id === 1 ? " · 4+ years" : ""}`
+      : ""
+  };
+
+  document.querySelectorAll("[data-job-field]").forEach((node) => {
+    const value = values[node.dataset.jobField];
+    if (value === undefined) {return;}
+    node.textContent = value;
+    if (node.dataset.jobField === "companyTagline") {node.hidden = !value;}
+    if (node.dataset.jobField === "postedAt") {node.dateTime = job.date;}
+  });
+
+  const renderTags = (list, className) => {
+    if (!list) {return;}
+    list.replaceChildren(...job.tags.map((tag) => {
+      const item = document.createElement("li");
+      item.className = className;
+      item.textContent = tag;
+      return item;
+    }));
+  };
+
+  const setLogos = () => {
+    const slug = company.name.toLowerCase();
+    document.querySelectorAll(".job__logo, .apply-summary__logo").forEach((picture) => {
+      const source = picture.querySelector("source");
+      const image = picture.querySelector("img");
+      if (!source || !image) {return;}
+      source.srcset = `images/companies/${slug}-1x.webp 1x, images/companies/${slug}-2x.webp 2x`;
+      image.src = `images/companies/${slug}-1x.png`;
+      image.srcset = `images/companies/${slug}-2x.png 2x`;
+      image.alt = `${company.name} logo`;
+    });
+  };
+
+  if (isJobDetails) {
+    renderTags(document.querySelector(".job__tags"), "job__tag");
+    document.querySelectorAll("[data-job-section]").forEach((section) => {
+      const field = section.dataset.jobSection;
+      const hasContent = field === "about"
+        ? Boolean(job.about || job.description)
+        : Boolean(job[field]?.length);
+      section.hidden = !hasContent;
+    });
+    document.querySelectorAll("[data-job-list-field]").forEach((list) => {
+      const field = list.dataset.jobListField;
+      list.replaceChildren(...(job[field] || []).map((text) => {
+        const item = document.createElement("li");
+        item.textContent = text;
+        return item;
+      }));
+    });
+    const overviewValues = document.querySelectorAll(".job-overview__value");
+    if (overviewValues[0]) {overviewValues[0].textContent = `${salary} / year`;}
+    if (overviewValues[2]) {
+      overviewValues[2].textContent = job.employment === "full-time" ? "Full-time" : job.employment;
+    }
+    const teamOverview = document.querySelector("[data-team-overview]");
+    if (teamOverview) {teamOverview.hidden = id !== 1;}
+    const saveButton = document.querySelector(".job-overview__save");
+    if (saveButton) {
+      const savedIds = new Set(JSON.parse(localStorage.getItem("launchpad:saved-jobs") || "[]").map(Number));
+      saveButton.dataset.jobId = String(id);
+      saveButton.disabled = false;
+      saveButton.setAttribute("aria-pressed", String(savedIds.has(id)));
+    }
+    const categoryLabels = {
+      engineering: "Engineering",
+      "design-product": "Design & product",
+      "data-analytics": "Data & analytics",
+      "cloud-infrastructure": "Cloud & infrastructure"
+    };
+    const categoryLink = document.querySelector("[data-job-category-link]");
+    if (categoryLink) {
+      categoryLink.href = `jobs.html?category=${encodeURIComponent(job.category)}`;
+      categoryLink.textContent = categoryLabels[job.category] || "All jobs";
+      categoryLink.hidden = false;
+    }
+    const applyLink = document.querySelector("[data-job-apply-link]");
+    if (applyLink) {applyLink.href = `apply.html?id=${encodeURIComponent(id)}`;}
+
+    const structuredData = document.createElement("script");
+    structuredData.type = "application/ld+json";
+    const posting = {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      title: job.title,
+      description: job.about || job.description,
+      datePosted: job.date.slice(0, 10),
+      employmentType: job.employment.toUpperCase().replace("-", "_"),
+      experienceRequirements: job.experience,
+      skills: job.tags.join(", "),
+      hiringOrganization: {
+        "@type": "Organization",
+        name: company.name,
+        description: company.tagline || "",
+        logo: `https://ferasikr.github.io/webdesign-project/images/companies/${company.name.toLowerCase()}-2x.png`
+      },
+      baseSalary: {
+        "@type": "MonetaryAmount",
+        currency: job.currency,
+        value: {
+          "@type": "QuantitativeValue",
+          minValue: job.salaryMin,
+          maxValue: job.salaryMax,
+          unitText: "YEAR"
+        }
+      }
+    };
+    if (job.workModel === "remote") {posting.jobLocationType = "TELECOMMUTE";}
+    structuredData.textContent = JSON.stringify(posting);
+    document.head.appendChild(structuredData);
+    document.title = `${job.title} at ${company.name} | Launchpad`;
+  }
+
+  if (isApply) {
+    renderTags(document.querySelector(".apply-summary__tags"), "apply-summary__tag");
+    document.querySelectorAll(".apply-form__actions a, .back-link").forEach((link) => {
+      link.href = `job-details.html?id=${encodeURIComponent(id)}`;
+    });
+    document.title = `Apply for ${job.title} at ${company.name} | Launchpad`;
+  }
+
+  setLogos();
+  document.documentElement.dataset.rolePageRendered = "true";
+})();
+</script>

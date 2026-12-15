@@ -2,6 +2,7 @@
 
 <html lang="en">
 <head>
+  <%- include('partials/public-data-bootstrap') %>
   <script type="module" src="/src/js/main.js"></script>
   <meta charset="UTF-8" />
   <link rel="stylesheet" href="/src/scss/main.scss" />
@@ -53,7 +54,7 @@
 
             <fieldset class="filters__group">
                 <legend class="filters__legend" data-i18n="jobs.employment">Employment</legend>
-                <label class="filters__option"><input type="checkbox" name="employment" value="full-time" checked> <span data-i18n="tags.fullTime">Full-time</span></label>
+                <label class="filters__option"><input type="checkbox" name="employment" value="full-time"> <span data-i18n="tags.fullTime">Full-time</span></label>
                 <label class="filters__option"><input type="checkbox" name="employment" value="contract"> <span data-i18n="jobs.contract">Contract</span></label>
             </fieldset>
 
@@ -77,43 +78,55 @@
                 </select>
             </div>
 
-            <button class="button button--primary filters__submit" type="submit"><span data-i18n="jobs.show">Show</span> <span data-job-count>0</span> <span data-i18n="jobs.jobsWord">jobs</span></button>
+            <button class="button button--primary filters__submit" type="submit" data-i18n="jobs.show">Show</button>
             </form>
         </aside>
 
         <section class="results" aria-labelledby="results-title">
             <div class="results__header">
-                <h2 class="results__title" id="results-title"><span data-job-count>0</span> <span data-i18n="jobs.jobsForYou">jobs for you</span></h2>
+                <h2 class="results__title" id="results-title"><span data-job-count><%= initialJobs.length %></span> <span data-i18n="jobs.jobsForYou">jobs for you</span></h2>
                     <form class="sort" action="jobs.html" method="get">
                     <label class="sort__label" for="sort" data-i18n="jobs.sortBy">Sort by</label>
                     <select class="sort__select" id="sort" name="sort">
                     <option value="recent" selected data-i18n="jobs.mostRecent">Most recent</option>
                     <option value="salary" data-i18n="jobs.highestSalary">Highest salary</option>
+                    <option value="salary-low">Lowest salary</option>
                     </select>
                 </form>
             </div>
 
-            <ul class="results__list">
-                <li aria-live="polite">Loading opportunities...</li>
+            <ul class="results__list" data-server-rendered="true">
+                <% recentJobs.forEach((job) => { %>
+                <li><%- include('partials/job-card', { job, showDescription: true }) %></li>
+                <% }) %>
             </ul>
 
             <nav class="pagination" aria-label="Pagination" data-i18n-aria-label="jobs.paginationLabel">
             <ul class="pagination__list">
                 <li>
-                <a class="pagination__link" href="jobs.html?page=1" aria-label="Previous page" data-i18n-aria-label="jobs.prevPage">
+                <a class="pagination__link" href="jobs.html?page=1" aria-label="Previous page" data-i18n-aria-label="jobs.prevPage" aria-disabled="true" tabindex="-1">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>
                 </a>
                 </li>
-                <li><a class="pagination__link" href="jobs.html?page=1" aria-label="Page 1" aria-current="page">1</a></li>
-                <li><a class="pagination__link" href="jobs.html?page=2" aria-label="Page 2">2</a></li>
+                <% for (let page = 1; page <= Math.min(initialPageCount, 3); page += 1) { %>
+                <li><a class="pagination__link" href="jobs.html?page=<%= page %>" aria-label="Page <%= page %>"<% if (page === 1) { %> aria-current="page"<% } %>><%= page %></a></li>
+                <% } %>
+                <% if (initialPageCount > 4) { %>
+                <li><span class="pagination__ellipsis" aria-hidden="true">...</span></li>
+                <% } %>
+                <% if (initialPageCount === 4) { %>
+                <li><a class="pagination__link" href="jobs.html?page=4" aria-label="Page 4">4</a></li>
+                <% } else if (initialPageCount > 4) { %>
+                <li><a class="pagination__link" href="jobs.html?page=<%= initialPageCount %>" aria-label="Page <%= initialPageCount %>"><%= initialPageCount %></a></li>
+                <% } %>
                 <li>
-                <a class="pagination__link" href="jobs.html?page=2" aria-label="Next page" data-i18n-aria-label="jobs.nextPage">
+                <a class="pagination__link" href="jobs.html?page=2" aria-label="Next page" data-i18n-aria-label="jobs.nextPage"<% if (initialPageCount <= 1) { %> aria-disabled="true" tabindex="-1"<% } %>>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>
                 </a>
                 </li>
             </ul>
             </nav>
-            <p class="pagination__summary"><span data-i18n="jobs.showing">Showing</span> <span data-showing-range>0–0</span> <span data-i18n="jobs.ofOpportunities">of <span data-total-jobs>0</span> opportunities</span></p>
+            <p class="pagination__summary"><span data-i18n="jobs.showing">Showing</span> <span data-showing-range>1–<%= recentJobs.length %></span> <span data-i18n="jobs.ofOpportunities">of <span data-total-jobs><%= initialJobs.length %></span> opportunities</span></p>
         </section>
 
     </div>

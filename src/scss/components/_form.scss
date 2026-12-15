@@ -3,6 +3,31 @@
 .apply-form {
   @include flex(column, flex-start, stretch, space(16));
 
+  &__status {
+    margin: 0;
+    padding: space(12) space(16);
+    border-radius: $radius-control;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__status--error {
+    color: #9b1c1c;
+    background: #fee2e2;
+  }
+
+  &__status--success {
+    color: #166534;
+    background: #dcfce7;
+  }
+
+  &__field-error {
+    color: #9b1c1c;
+    @include caption;
+  }
+
   &__row {
     @include grid-cols(1);
 

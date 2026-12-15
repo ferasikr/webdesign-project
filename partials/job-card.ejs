@@ -1,17 +1,17 @@
 <article class="job-card">
   <div class="job-card__top">
-    <%- include('company-logo', { company: job.company, className: 'job-card__logo' }) %>
+    <%- include('company-logo', { company: job.company, className: 'job-card__logo', assetPrefix: locals.hashLink ? '../' : '' }) %>
 
     <div class="job-card__info">
       <p class="job-card__meta"><%= job.company %> · <time datetime="<%= job.postedAt %>"><%= job.posted %></time></p>
-      <h3 class="job-card__title"><a class="job-card__link" href="job-details.html"><%= job.title %></a></h3>
+      <h3 class="job-card__title"><a class="job-card__link" href="<%= locals.hashLink ? '#/item/' + encodeURIComponent(job.id) : 'job-details.html?id=' + encodeURIComponent(job.id) %>"><%= job.title %></a></h3>
       <p class="job-card__location"><%= job.location %></p>
       <% if (locals.showDescription) { %>
       <p class="job-card__description"><%= job.description %></p>
       <% } %>
     </div>
 
-    <button class="job-card__save" type="button" aria-label="Save <%= job.title %> at <%= job.company %>" data-i18n-aria-label="jobCard.save" data-i18n-aria-label-title="<%= job.title %>" data-i18n-aria-label-company="<%= job.company %>"></button>
+    <button class="job-card__save" type="button" aria-label="Save <%= job.title %> at <%= job.company %>" data-i18n-aria-label="jobCard.save" data-i18n-aria-label-title="<%= job.title %>" data-i18n-aria-label-company="<%= job.company %>" data-job-id="<%= job.id %>" aria-pressed="false"></button>
   </div>
 
   <div class="job-card__bottom">

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Launchpad: IT jobs at startups</title>
+  <%- include('partials/public-data-bootstrap') %>
   <link rel="stylesheet" href="/src/scss/main.scss" />
   <script type="module" src="/src/js/main.js"></script>
 </head>
@@ -23,15 +24,15 @@
         <dl class="hero__stats-list">
           <div class="hero__stat">
             <dt class="hero__stat-label" data-i18n="home.openRoles">Open roles</dt>
-            <dd class="hero__stat-value">640</dd>
+            <dd class="hero__stat-value" data-stat="open-roles"><%= initialStats.jobs %></dd>
           </div>
           <div class="hero__stat">
             <dt class="hero__stat-label" data-i18n="home.startups">Startups</dt>
-            <dd class="hero__stat-value">128</dd>
+            <dd class="hero__stat-value" data-stat="startups"><%= initialStats.companies %></dd>
           </div>
           <div class="hero__stat">
             <dt class="hero__stat-label" data-i18n="home.remoteFriendly">Remote-friendly</dt>
-            <dd class="hero__stat-value">70%</dd>
+            <dd class="hero__stat-value" data-stat="remote-friendly"><%= initialStats.remotePercentage %>%</dd>
           </div>
         </dl>
         <p class="hero__stats-note" data-i18n="home.statsNote">Transparent salaries. Curated companies. No noise.</p>
@@ -46,8 +47,10 @@
         <a class="featured__link" href="jobs.html" data-i18n="home.viewAll">View all jobs</a>
       </div>
 
-      <ul class="featured__list">
-        <li aria-live="polite">Loading opportunities...</li>
+      <ul class="featured__list" data-server-rendered="true">
+        <% featuredJobs.forEach((job) => { %>
+        <li><%- include('partials/job-card', { job, showDescription: false }) %></li>
+        <% }) %>
       </ul>
     </section>
 

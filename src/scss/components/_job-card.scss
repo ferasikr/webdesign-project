@@ -7,7 +7,6 @@ $icon-bookmark-saved: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .job-card {
   @include card(space(24));
   @include flex(column, flex-start, stretch, space(16));
-  @include animate(appear, 0.4s);
   position: relative;
   transition: border-color $transition-base;
 

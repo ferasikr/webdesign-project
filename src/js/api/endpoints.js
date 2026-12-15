@@ -1,4 +1,5 @@
 export const endpoints = {
-  jobs: "/topic9/jobs",
-  companies: "/topic9/companies"
+  jobs: "/t9_jobs",
+  companies: "/t9_companies",
+  applications: "/t9_applications"
 };
